@@ -1,0 +1,70 @@
+<div id="div"></div>
+
+<br>
+
+<button onclick="draw()">button1</button>
+
+<button onclick="save()">button2</button>
+
+<br>
+
+<canvas id="canvas" width="500" height="500"></canvas>
+
+
+<script>
+
+    let w, h
+
+    // start
+
+    fetch("/txt")
+
+        .then(res => res.text())
+
+        .then(data => {
+
+            let t = data.split(",")
+
+            document.getElementById("div").innerHTML =
+                `<div style="
+width:${t[0]}px;
+height:${t[1]}px;
+background:${t[2]};
+"></div>`
+
+        })
+
+
+
+    function draw() {
+
+        let canvas = document.getElementById("canvas")
+
+        let ctx = canvas.getContext("2d")
+
+        w = Math.random() * 200
+        h = Math.random() * 200
+
+        ctx.fillRect(0, 0, w, h)
+
+    }
+
+
+
+    function save() {
+
+        fetch("/save", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({ w, h })
+
+        })
+
+    }
+
+</script>

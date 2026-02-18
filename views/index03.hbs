@@ -1,0 +1,38 @@
+<button onclick="button1()">button1</button>
+<button onclick="button2()">button2</button>
+
+<pre id="pre"></pre>
+<div id="div"></div>
+
+<script>
+
+    function button1() {
+
+        fetch("/json")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("pre").innerText = data
+            })
+
+    }
+
+    function button2() {
+
+        fetch("/json")
+            .then(res => res.json())
+            .then(data => {
+
+                let div = document.getElementById("div")
+                div.innerHTML = ""
+
+                for (let i = 0; i < data.length; i++) {
+
+                    div.innerHTML += "<div style='width:" + data[i].w + "px;height:" + data[i].h + "px;background:" + data[i].c +   "'></div>"
+                        
+                }
+
+            })
+
+    }
+
+</script>
